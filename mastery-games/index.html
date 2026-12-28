@@ -40,4 +40,6 @@ function newMemory(){let s=['🐉','★','◆','♥','☾','✦','♛','⚖'];me
 function drawMem(){document.getElementById('memory').innerHTML=mem.map((m,i)=>'<div class="tile" onclick="flip('+i+')">'+(m.up||m.done?m.v:'?')+'</div>').join('')}
 function flip(i){let m=mem[i];if(m.up||m.done||open.length==2)return;m.up=true;open.push(i);drawMem();if(open.length==2){let a=open[0],b=open[1];if(mem[a].v==mem[b].v){mem[a].done=mem[b].done=true;matched++;open=[];if(matched==8)document.getElementById('memMsg').textContent='All pairs found.'}else setTimeout(()=>{mem[a].up=mem[b].up=false;open=[];drawMem()},700)}}
 newMemory();
-</script></body></html>
+</script>
+<script src="https://next-xus.net/federation-ui/chrome.js" defer></script>
+</body></html>
